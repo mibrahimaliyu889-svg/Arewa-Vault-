@@ -1,0 +1,6 @@
+{
+  "name": "ArewaVault",
+  "description": "Bilingual English & Hausa multi-engine earning, automation, and cloud export control suite with encrypted persistent storage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

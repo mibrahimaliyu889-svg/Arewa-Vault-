@@ -1,0 +1,125 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+    --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+    --gold: #C9A24B;
+    --gold-bright: #E5C77A;
+    --emerald-brand: #059669;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  /* AMOLED pure black surface mode layered cleanly over .dark */
+  html.amoled body {
+    background-color: #000000 !important;
+    color: #f4f4f5;
+  }
+
+  html.amoled .app-canvas {
+    background-color: #000000;
+  }
+
+  html.amoled .app-surface {
+    background-color: #090b0a;
+    border-color: #1f2924;
+  }
+
+  html.amoled .app-sidebar {
+    background-color: #030404;
+    border-color: #1a241f;
+  }
+
+  html.amoled .app-topbar {
+    background-color: rgba(0, 0, 0, 0.92);
+    border-color: #1a241f;
+  }
+}
+
+/* Light mode & dark mode semantic surface helpers */
+.app-canvas {
+  @apply bg-[#f4f6f5] text-slate-900 dark:bg-[#07110E] dark:text-slate-100;
+}
+
+.app-surface {
+  @apply bg-white border-slate-200/90 dark:bg-[#0D1A16] dark:border-emerald-900/40;
+}
+
+.app-surface-subtle {
+  @apply bg-slate-100/80 dark:bg-[#091410];
+}
+
+.app-sidebar {
+  @apply bg-white border-slate-200/90 dark:bg-[#091411] dark:border-emerald-900/40;
+}
+
+.app-topbar {
+  @apply bg-white/90 border-slate-200/90 dark:bg-[#07110E]/90 dark:border-emerald-900/40 backdrop-blur-md;
+}
+
+.app-divider {
+  @apply border-slate-200/80 dark:border-emerald-900/35;
+}
+
+.text-gold {
+  color: #b48a2c;
+}
+.dark .text-gold {
+  color: #dfbe6f;
+}
+
+.bg-gold-metallic {
+  background: linear-gradient(135deg, #e7c976 0%, #c9a24b 55%, #9f7922 100%);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Balanced display headings */
+.heading-balance {
+  text-wrap: balance;
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(100, 116, 139, 0.35);
+  border-radius: 999px;
+}
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(16, 185, 129, 0.25);
+}
+
+/* Safe area padding for mobile PWA */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
